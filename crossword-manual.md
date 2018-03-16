@@ -1,6 +1,6 @@
 ## Output variable types
 
-### crossword functions, if they result in an output variable, produce one of three variable types
+### crossword functions, if they return a variable, return one of three variable types
 *population* : A collection of individuals that are defined by their relatedness to one another and by their haplotype structure relative to a set of founder lines.  Such populations have four levels: 1) “population” - the total population; 2) “cross” – cross=1 if only one cross was done to create population, otherwise 1 through n if there are multiple crosses that share a parent; 3) “family” – set of individuals that were selfed at a particular stage of advancement; 4) “individual” – each individual in a population.
 
 *genotypes* : A list of individuals and their phenotypes that are connected through a shared ID with individuals in a population.
