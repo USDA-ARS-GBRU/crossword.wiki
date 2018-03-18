@@ -62,7 +62,7 @@
 
 *phenotypes* : A list of individuals and their phenotypes that are connected through a shared ID with individuals in a population.
 
-## “population_manipulation” functions
+## population_manipulation functions
 
 ### cross
 
@@ -167,7 +167,7 @@ Parameters:\
 
 Example: topInd_Fam2 = pick_individual(pop=pop10,cross=NA,family=2,individual=1) # this would select the top individual from the second best family in the population.
 
-## “input_output” functions
+## input_output functions
 
 ### haplotypes_in
 
@@ -238,7 +238,7 @@ Parameters:\
 
 Example: genotypes_out(genotypes=ms3,output="pop4_marker_set")
 
-## “helper” functions
+## helper functions
 
 ### combine_populations
 
@@ -302,7 +302,7 @@ ms2 = get_genotypes(pop = pop3, N=200, MAF=0.1)
 
 ms3 = get_genotypes(pop = pop3, ms2)
 
-## “axillary_programs”
+## axillary_programs
 
 ### count_chr_length
 
