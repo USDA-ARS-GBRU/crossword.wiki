@@ -2,7 +2,7 @@
 ### input/output
 **output_folder** : output folder for all figures and files relative the working directory. *output_folder = "crossword_output_01"*
 
-**Iterations** : number of iterations.  Each iteration will produce a separate subdirectory in the output folder named for the iteration number.  For every iteration the QTN are reselected based on the paramters given below unless a QTN file is supplied. *Iterations = 2*
+**iterations** : number of iterations.  Each iteration will produce a separate subdirectory in the output folder named for the iteration number.  For every iteration the QTN are reselected based on the paramters given below unless a QTN file is supplied. *Iterations = 2*
 
 **input_folder** : input folder containing all files that will be used as an input, such as ‘chr_siz.txt’ below.  The ‘system.file()’ function should be replaced when not using the example test data.  If input data is spread across directories, a common directory can be specified and paths relative to that directory can be defined on a per file basis. *input_folder=system.file("extdata",package="crossword")*
 
@@ -46,10 +46,11 @@
 **highest_P** : highest parent in case of "high_low_parents" phenotyping mode. *highest_P=NA*
 
 **lowest_P** : lowest parent in case of "high_low_parents" phenotyping mode. *lowest_P=NA*
+**high_to_low_percentage** : the perecentage of opposite effect of lower parent. *high_to_low_percentage=0*
 
 **input_effects** : user-supplied file only used with "QTN_supplied" method. *input_effects = "qtn_effects.efc"*
 
-**biased_selection** : If TRUE, selected QTNs will be biased for the regions with high gene density. *biased_selection = TRUE*
+**biased_selection**: If TRUE, selected QTNs will be biased for the regions with high gene density. *biased_selection = TRUE*
 
 **dominant** : specifies that all loci are dominant.  If set to ‘FALSE’, additive genetic variance is assumed.  Partial dominance is not suppored. *dominant = FALSE*
 
@@ -100,6 +101,7 @@ Returns: population
 Parameters:\
 **pop**: population to create families from\
 **S**: number of individuals per family
+**is_clone**: create families as clones.
 
 Example: pop3 = create_families(pop=pop2,S=5)
 
@@ -290,17 +292,25 @@ Returns: genotypes
 
 Parameters:\
 **pop**: population\
-**N**: absolute number of markers to be randomly selected\
-**MAF**: a threshold Minor Allele Frequency to be applied to the selected markers.\
-**gene_biased**: TRUE to implement biased selection of markers toward gene density.\
-**qtn**: “only” to extract only QTNs, “none” to disallow QTNs to be in the marker set, or “allowed” to allow QTNs in the marker set.\
 **pre-selected_markers**: a variable or a file of pre-selected markers to be selected from the population.
 
 Example: ms1 = get_genotypes(pop = pop3)
 
-ms2 = get_genotypes(pop = pop3, N=200, MAF=0.1)
 
-ms3 = get_genotypes(pop = pop3, ms2)
+### create_marker_set
+Description: creates marker sub sets from genotpe object of N number of random marker with a certain allele frequencey cutoff, MAF
+
+Returns: genotypes
+
+Parameters:\
+**genotypes**: genotypes\
+**N**: Number of markers to be selected\
+**MAF**: Minor allele frequency\
+**no_qtn**: filtering out the pre-selected QTNs\
+
+ms2 = create_marker_set(pop = pop3, N=200, MAF=0.1) \
+
+ms3 = create_marker_set(pop = pop3, ms2)
 
 ## axillary_programs
 
