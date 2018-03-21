@@ -309,8 +309,7 @@ Parameters:\
 **MAF**: Minor allele frequency\
 **no_qtn**: filtering out the pre-selected QTNs\
 
-ms2 = create_marker_set(pop = pop3, N=200, MAF=0.1) \
-
+Example: ms2 = create_marker_set(pop = pop3, N=200, MAF=0.1) \
 ms3 = create_marker_set(pop = pop3, ms2)
 
 ## axillary_programs
