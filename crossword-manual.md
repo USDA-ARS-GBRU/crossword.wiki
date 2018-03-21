@@ -101,7 +101,7 @@ Returns: population
 
 Parameters:\
 **pop**: population to create families from\
-**S**: number of individuals per family
+**S**: number of individuals per family\
 **is_clone**: create families as clones.
 
 Example: pop3 = create_families(pop=pop2,S=5)
