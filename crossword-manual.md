@@ -308,6 +308,7 @@ Parameters:\
 **N**: Number of markers to be selected\
 **MAF**: Minor allele frequency\
 **no_qtn**: filtering out the pre-selected QTNs\
+**biased_selection**: check if the selection is biased toward gene high density regions.
 
 Example: ms2 = create_marker_set(pop = pop3, N=200, MAF=0.1) \
 ms3 = create_marker_set(pop = pop3, ms2)
