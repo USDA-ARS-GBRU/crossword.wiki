@@ -47,7 +47,7 @@
 
 **lowest_P** : lowest parent in case of "high_low_parents" phenotyping mode. *lowest_P=NA*
 
-**high_to_low_percentage** : the perecentage of opposite effect of lower parent. *high_to_low_percentage=0*
+**high_to_low_percentage** : the percentage of QTN for which the *lower* parent has the positive effect allele. *high_to_low_percentage=0*
 
 **input_effects** : user-supplied file only used with "QTN_supplied" method. *input_effects = "qtn_effects.efc"*
 
