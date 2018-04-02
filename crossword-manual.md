@@ -226,6 +226,8 @@ Returns: NA
 Parameters:\
 **pheno**: the phenotypes variable to be exported.\
 **file**: output file.
+**level**: the level to be select from: individuals, families, or crosses.\
+**pop**: the input population
 
 Example: phenotype_out(pheno = pheno3, file = "pheno3_predicted")
 
