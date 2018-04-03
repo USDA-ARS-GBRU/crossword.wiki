@@ -264,9 +264,9 @@ Returns: phenotypes
 
 Parameters:\
 **pop**: population\
-**tbv_only**: If TRUE, True Breeding Values will be produced, otherwise, the phenotypic values, with environmental/residual variance, will be produced.*FALSE*
+**tgv_only**: If TRUE, True Breeding Values will be produced, otherwise, the phenotypic values, with environmental/residual variance, will be produced.*FALSE*
 
-Example: pheno2 = get_phenotype(pop = pop2,tbv_only=FALSE)
+Example: pheno2 = get_phenotype(pop = pop2,tgv_only=FALSE)
 
 ### genomic_prediction
 
