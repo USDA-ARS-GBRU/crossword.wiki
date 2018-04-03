@@ -239,7 +239,11 @@ Returns: NA
 
 Parameters:\
 **genotypes**: the genotypes variable to be exported.\
-**output**: an output file.
+**output**: an output file. \
+**level**: the level to be select from,\individuals, families, or crosses. \
+**pop**: the input population. \
+**A_parent**: the parent AA. \
+**B_parent**: the parent BB.
 
 Example: genotypes_out(genotypes=ms3,output="pop4_marker_set")
 
