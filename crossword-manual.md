@@ -17,9 +17,11 @@
 
 **chr_stat** : a file containing the chromosomes lengths in bp.  If not specified (‘NA’), this file is derived from GFF file using last gene on each chromosome.  If no GFF file, each chromosome gets a length of 100 Mb. See default example file. *chr_stat = "chr_siz.txt"*
 
-![image](https://user-images.githubusercontent.com/21265433/49541216-1d9bb680-f8a0-11e8-8336-896f5d84b6b3.png)
+![image](https://user-images.githubusercontent.com/21265433/49541257-4a4fce00-f8a0-11e8-993c-42f738b8cb47.png)
 
 **chr_length** : a file containing the chromosomes length in cm.  If not specified (‘NA’), all chromosomes get length of 100 cM. See default example file. *chr_length = "chr_len.txt"*
+
+![image](https://user-images.githubusercontent.com/21265433/49541216-1d9bb680-f8a0-11e8-8336-896f5d84b6b3.png)
 
 **window_size** : Sliding window sizes in bp for defining variable recombination frequencies.  *window_size = 100000*
 
