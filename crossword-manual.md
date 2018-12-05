@@ -28,9 +28,13 @@
 ### founder genotypes
 **input** : the file containing parental genotypes.  It may be VCF or HAPMAP formats (ex: "parental_genotypes.hapmap" ).  Names of accessions in this file MUST match those used as founders or parents in the parameter arguments used below. *input = "peanut.vcf"*
 
+![image](https://user-images.githubusercontent.com/21265433/49541302-68b5c980-f8a0-11e8-9073-122748cfb5f7.png)
+
 **outcross** : the frequency of outcrossing ("0" for full selfing, "1" for obligate outcrossing). *outcross=0.1 [only used if Clevel is >0 in "advance" function]*
 
 **input_loci** : the file containing the loci information in CM, if provided (ex: "parental_genotypes.loc"), it will be used instead of gff. *input_loci = NA*
+
+![image](https://user-images.githubusercontent.com/21265433/49541318-7408f500-f8a0-11e8-945e-7fa43d25abb7.png)
 
 **homo** : If TRUE, only homozygous loci will be kept for parental genotypes.  Since heterozygous calls in a highly selfing crop are generally miscalls, this value can be set to ignore those.  If using known heterozygous parents, this value should be set to FALSE. *homo = TRUE*
 
@@ -54,6 +58,8 @@
 **high_to_low_percentage** : the percentage of QTN for which the *lower* parent has the positive effect allele. *high_to_low_percentage=0*
 
 **input_effects** : user-supplied file only used with "QTN_supplied" method. *input_effects = "qtn_effects.efc"*
+
+![image](https://user-images.githubusercontent.com/21265433/49541334-8125e400-f8a0-11e8-9c2e-277073336701.png)
 
 **biased_selection**: If TRUE, selected QTNs will be biased for the regions with high gene density. *biased_selection = TRUE*
 
