@@ -21,7 +21,7 @@
 
 **chr_length** : a file containing the chromosomes length in cm.  If not specified (‘NA’), all chromosomes get length of 100 cM. See default example file. *chr_length = "chr_len.txt"*
 
-![image](https://user-images.githubusercontent.com/21265433/49541216-1d9bb680-f8a0-11e8-8336-896f5d84b6b3.png)
+![image](https://user-images.githubusercontent.com/21265433/49541426-c3e7bc00-f8a0-11e8-9a05-d9be1e3dc825.png)
 
 **window_size** : Sliding window sizes in bp for defining variable recombination frequencies.  *window_size = 100000*
 
