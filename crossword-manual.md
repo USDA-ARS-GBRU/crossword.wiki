@@ -32,20 +32,20 @@
 
 **outcross** : the frequency of outcrossing ("0" for full selfing, "1" for obligate outcrossing). *outcross=0.1 [only used if Clevel is >0 in "advance" function]*
 
-**input_loci** : the file containing the loci information in CM, if provided (ex: "parental_genotypes.loc"), it will be used instead of gff. *input_loci = NA*
+**input_loci** : the file containing the loci information in cM, if provided (ex: "parental_genotypes.loc"), it will be used instead of gff. *input_loci = NA*
 
 ![image](https://user-images.githubusercontent.com/21265433/49541318-7408f500-f8a0-11e8-945e-7fa43d25abb7.png)
 
 **homo** : If TRUE, only homozygous loci will be kept for parental genotypes.  Since heterozygous calls in a highly selfing crop are generally miscalls, this value can be set to ignore those.  If using known heterozygous parents, this value should be set to FALSE. *homo = TRUE*
 
 ### phenotyping
-**phenotyping_method** : can be "QTN_random", "high_low_parents" or "QTN_supplied". 1) "QTN_random" - QTN are selected at random and alleles are assigned effects at random.  (These can still be set to be biased toward genic regions, see below.) 2) "high_low_parents" - QTN are selected at random positions but allelic effects are assigned such that high parent alleles are always positive and low parent negative.  Only loci polymorphic between the parents can be used.  3) "QTN_supplied" - a file must be given containing QTN information. See "qtn_effects.efc" for example.  Note, VCF and supplied file must corroborate. *phenotyping_method = "QTN_random"*
+**phenotyping_method** : can be "QTN_random", "high_low_parents" or "QTN_supplied". 1) "QTN_random" - QTN are selected at random and alleles are assigned effects at random.  (These can still be set to be biased toward genic regions, see below.) 2) "high_low_parents" - QTN are selected at random positions but allelic effects are assigned such that high parent alleles are always positive and low parent negative.  Only loci polymorphic between the parents can be used.  3) "QTN_supplied" - a file must be given containing QTN information. See "qtn_effects.efc" for example.  Note, VCF and supplied file must use the same SNP names. *phenotyping_method = "QTN_random"*
 
 **qtn** : number of QTN. *qtn = 20*
 
 **h2** : expected heritability. See hertitability mode below. *h2 = 0.6*
 
-**heritability_mode** : heritability mode that will be used, "absolute" or "average".  The supplied heritability is used to calculate the relative porportion of residual variance in a theorectical recombinant inbred population assuming free recombination between QTN, complete homozygousity, and very large population size. 1) "absolute" - all QTN are assumed to be segregating in the theorectical population. 2) "average" - The average number of expected QTN and effect sizes are evaluated for all possible crosses between founders.  *heritability_mode = "average"*
+**heritability_mode** : heritability mode that will be used, "absolute" or "average".  The supplied heritability is used to calculate the relative porportion of residual variance in a theorectical recombinant inbred population assuming free recombination between QTN, complete homozygousity, and very large population size. 1) "absolute" - all QTN are assumed to be segregating in the theorectical population. 2) "average" - The average number of expected QTN and effect sizes are evaluated for all possible crosses between founders.  See crossword manuscript for more details.  *heritability_mode = "average"*
 
 **effect_distribution** : effect distributions, either "equal" or "gamma". *effect_distribution = "equal"*
 
@@ -99,7 +99,7 @@ Parameters:\
 **population**: population to be advanced\
 **F**: number of generations\
 **level**: “individual” for single seed descent, “family”, “cross” or “population” for bulk advancement within the families, crosses or the whole population, respectively.\
-**Clevel**: “individual” for selfing population, “family”, “cross” or “population” for out crosses across the families, crosses or the whole population, respectively. Outcrossing can occur at all levels lower than the supplied level as well. For example, outcrossing will occur at “family” level if clevel = “population”.
+**Clevel**: “individual” for selfing population, “family”, “cross” or “population” for out crosses across the families, crosses or the whole population, respectively. Outcrossing can occur at all levels lower than the supplied level as well. For example, some outcrossing will occur at “family” level if clevel = “population”.
 
 Example: pop2 = advance(pop = pop1,F=5,level="individual",clevel="individual")
 
@@ -112,7 +112,7 @@ Returns: population
 Parameters:\
 **pop**: population to create families from\
 **S**: number of individuals per family\
-**is_clone**: create families as clones.
+**is_clone**: create families as clones.  In contrast with **dh** function below, this option will preserve heterozygosity.  
 
 Example: pop3 = create_families(pop=pop2,S=5)
 
@@ -125,7 +125,7 @@ Returns: population.  Resultant population will be sorted such that highest elem
 Parameters:\
 **pop**: population to select from\
 **N**: absolute number (ex. “5”) or percentage (ex. “10%”) of selected individuals/families/crosses. Percentage sign must be used for percent.\
-**level**: the level to be select from: individuals, families, or crosses.\
+**level**: the level at which to evaluate for selection and retain: individuals, families, or crosses.\
 **method**: the selection method: "top", "bottom" or "random".\
 **phenotype**: an optional input phenotype. If NA, the phenotypes will be calculated.  See "genomic_prediction".
 
