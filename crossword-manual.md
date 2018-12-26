@@ -97,9 +97,9 @@ Returns: population
 
 Parameters:\
 **population**: population to be advanced\
-**F**: number of generations\
-**level**: “individual” for single seed descent, “family”, “cross” or “population” for bulk advancement within the families, crosses or the whole population, respectively.\
-**Clevel**: “individual” for selfing population, “family”, “cross” or “population” for out crosses across the families, crosses or the whole population, respectively. Outcrossing can occur at all levels lower than the supplied level as well. For example, some outcrossing will occur at “family” level if clevel = “population”.
+**F**: number of generations to advance to. NOTE: This value must be set to 2 or greater.  In effect, the initial result of a cross is considered the F1, and the F parameter is advancing the population to the nth generation. \
+**level**: This parameter defines how a genotype is advanced.  "Individual" will assure each individual is represented in the next generation.  Use “individual” for single seed descent.  The other values allow for population drift through random selection at the specified level: “family”, “cross” or “population” for bulk advancement within the families, crosses or the whole population, respectively.\
+**Clevel**: This parameter is used to define outcrossing barriers.  “Individual” for selfing population; “family”, “cross” or “population” for out crosses across the families, crosses or the whole population, respectively. Outcrossing can occur at all levels lower than the supplied level as well. For example, some outcrossing will occur at “family” level if clevel = “population”.
 
 Example: pop2 = advance(pop = pop1,F=5,level="individual",clevel="individual")
 
@@ -125,8 +125,8 @@ Returns: population.  Resultant population will be sorted such that highest elem
 Parameters:\
 **pop**: population to select from\
 **N**: absolute number (ex. “5”) or percentage (ex. “10%”) of selected individuals/families/crosses. Percentage sign must be used for percent.\
-**level**: the level at which to evaluate for selection and retain: individuals, families, or crosses.\
-**method**: the selection method: "top", "bottom" or "random".\
+**level**: the level at which to evaluate for selection and retain: individuals, families, crosses, or across entire population.\
+**method**: the selection method: "top", "bottom" or "random".  Will be based on numerical value of phenotype.\
 **phenotype**: an optional input phenotype. If NA, the phenotypes will be calculated.  See "genomic_prediction".
 
 Example: pop6 = select(pop = pop3,N = 3, level = "individual",method="top")
@@ -157,7 +157,7 @@ Example: pop3_b = mas(pop = pop3,marker = [("Aradu.A01_8315233","A",0.5),("Araip
 
 ### create_population
 
-Description: creates a population from the selected parents.
+Description: creates a population from the selected parents.  This function simply bundles individuals into a population that can then be used by other functions.
 
 Returns: population
 
@@ -168,7 +168,7 @@ Example: pop10 = create_population(P=list("tg","tr","grg"))
 
 ### pick_individual
 
-Description: picks an individual\from a selection based on the selection criteria. This function is useful for populations that have resulted from selection. In such cases, each level will be sorted based on its average phenotype, see example.  See "select" function.  
+Description: picks an individual from a selection based on the selection criteria. As opposed to the "select" function, the pick_individual function allows granular selections and is useful for populations that have resulted from selection. In such cases, each level will be sorted based on its average phenotype, see example.  See "select" function.  Generally, this function would only be used for picking parents in a second round of crossing.
 
 Returns: an individual
 
@@ -176,11 +176,23 @@ Parameters:\
 **pop**: population name\
 **cross**: the cross to be select.\
 **family**: the family to be select.\
-**individual**: the individual to be select.
+**individual**: the individual to be selected.
 
 Example: topInd_Fam2 = pick_individual(pop=pop10,cross=NA,family=2,individual=1) # this would select the top individual from the second best family in the population.
 
 ## input_output functions
+
+### haplotypes_out
+
+Description: exports a population to an output file. This is useful for stopping a simulation and restarting it with its original haplotype structure intact.  For example, this function would be used if one wanted to used an external genomic prediction algorithm prior to selection.
+
+Returns: NA
+
+Parameters:\
+**pop**: the name of the population to be exported.\
+**output**: the output file will be exported to the directory supplied in header and named with the value given
+
+Example: haplotypes_out(pop = pop2,output = "haplo1_out")
 
 ### haplotypes_in
 
@@ -192,18 +204,6 @@ Parameters:\
 **input**: the input population file as produced by haplotype_out.
 
 Example: pop5 = haplotypes_in(input = "haplo1_out")
-
-### haplotypes_out
-
-Description: exports a population to an output file. This is useful for stopping a simulation and restarting it, if needed.
-
-Returns: NA
-
-Parameters:\
-**pop**: the name of the population to be exported.\
-**output**: the output file will be exported to the directory supplied in header and named with the value given
-
-Example: haplotypes_out(pop = pop2,output = "haplo1_out")
 
 ### draw_haplotypes
 
@@ -235,8 +235,8 @@ Returns: NA
 
 Parameters:\
 **pheno**: the phenotypes variable to be exported.\
-**file**: output file.
-**level**: the level to be select from: individuals, families, or crosses.\
+**file**: output file.\
+**level**: the level at which the population will be phenotyped: individuals, families, or crosses.\
 **pop**: the input population
 
 Example: phenotype_out(pheno = pheno3, file = "pheno3_predicted")
@@ -250,10 +250,10 @@ Returns: NA
 Parameters:\
 **genotypes**: the genotypes variable to be exported.\
 **output**: an output file. \
-**level**: the level to be select from,\individuals, families, or crosses. \
+**level**: the level at which the population will be genotyped: individuals, families, crosses, or population.  If the major allele frequency is >90%, it is called homozygous, else heterozygous.\
 **pop**: the input population. \
-**A_parent**: the parent AA. \
-**B_parent**: the parent BB.
+**A_parent**: the parent AA. For input in r/qtl. \
+**B_parent**: the parent BB. For input in r/qtl. 
 
 Example: genotypes_out(genotypes=ms3,output="pop4_marker_set")
 
@@ -278,7 +278,7 @@ Returns: phenotypes
 
 Parameters:\
 **pop**: population\
-**tgv_only**: If TRUE, True Breeding Values will be produced, otherwise, the phenotypic values, with environmental/residual variance, will be produced.*FALSE*
+**tgv_only**: If TRUE, True Genetic Values will be produced, otherwise, the phenotypic values, with environmental/residual variance, will be produced.*FALSE*
 
 Example: pheno2 = get_phenotype(pop = pop2,tgv_only=FALSE)
 
@@ -292,14 +292,13 @@ Parameters:\
 **train_geno**: genotypes to use for training\
 **train_pheno**: phenotypes to use for training\
 **predict_geno_pop**: population to be predicted\
-**method**: “rrBLUP” and “parental_contribution” methods are available. “rrBLUP” is ridge regression BLUP\model implemented in package “rrBLUP”, and “parental-contribution” uses an in-house gBLUP model, only on parental genotypes.\
-**level**: only available to “rrBLUP” module to assign the pooled samples of\“individual”, “cross”, “family”, or “population”.\
-**pop**: the pop which was used to create the training sets, it should be used only with “rrBLUP” method when level is assigned.\ 
+**method**: Currently, “rrBLUP” is available. “rrBLUP” is ridge regression BLUP model implemented in package “rrBLUP”.\
+**level**: Level at which to train the model.  Generally, "family" or "individual" will be used, but “cross” or “population” are also possible.\
+**pop**: the pop which was used to create the training sets.\ 
 
 
 Example: pheno3 = genomic_prediction(train_geno=ms2,train_pheno=pheno2,predict_geno_pop=ms3,method="rrBLUP", level = “cross”, pop = pop3)
 
-pheno4 = genomic_prediction(train_geno=parental_genotypes,train_pheno=parental_phenotypes,predict_geno_pop=ms3,method="parental_contribution")
 
 ### get_genotypes
 
@@ -309,7 +308,7 @@ Returns: genotypes
 
 Parameters:\
 **pop**: population\
-**pre-selected_markers**: a variable or a file of pre-selected markers to be selected from the population.
+**pre-selected_markers**: a genotype variable or a file of pre-selected markers to be selected from the population.
 
 Example: ms1 = get_genotypes(pop = pop3)
 
@@ -324,10 +323,10 @@ Parameters:\
 **N**: Number of markers to be selected\
 **MAF**: Minor allele frequency\
 **no_qtn**: filtering out the pre-selected QTNs\
-**biased_selection**: check if the selection is biased toward gene high density regions.
+**biased_selection**: if TRUE, selection is biased toward gene high density regions.
 
 Example: ms2 = create_marker_set(pop = pop3, N=200, MAF=0.1) \
-ms3 = create_marker_set(pop = pop3, ms2)
+ms3 = get_genotypes(pop = pop3, ms2)
 
 ## axillary_programs
 
@@ -380,7 +379,7 @@ Parameters:\
 
 ### filter_parents
 
-Description: the tool filters the input hapmap or vcf file to selected parents in a hampam format.
+Description: the tool filters the input hapmap or vcf file to selected parents in a hapmap format.
 
 Returns: NA
 
