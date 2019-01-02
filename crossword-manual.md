@@ -352,7 +352,7 @@ Parameters:\
 
 ### create_genome
 
-Description: the tool creates a simulated genomes based on genotypes.
+Description: this tool creates simulated genomes based on genotypes.  If the user supplies genotypes for which a subset of variants have been chosen as markers, ONLY those markers will be converted in the resultant genomes.  Therefore, generally, only variant data from resequencing should be used in simulations that create full genome sequences.
 
 Returns: NA
 
@@ -360,12 +360,12 @@ Parameters:\
 **fa**: the genome file\
 **genotype**: genotypes to be simulated\
 **output**: an output directory\
-**haploid_only**: only simulate one set if TRUE, otherwise the two sets of chromosomes will be simulated. *FALSE*\
+**haploid_only**: only produce a haploid consensus sequence if TRUE; otherwise the two sets of chromosomes will be simulated. *FALSE*\
 **max_total_size_in_gb**: maximum total size available for the process on the disk in giga bytes
 
 ### simulate_fastq
 
-Description: the tool creates a simulated paired_end fastq files based on genotypes.
+Description: the tool creates a simulated paired_end fastq files based on genotypes.  If the user supplies genotypes for which a subset of variants have been chosen as markers, ONLY those markers will be converted in the resultant genomes.  Therefore, generally, only variant data from resequencing should be used in simulations that create full genome sequences.
 
 Returns: NA
 
@@ -375,7 +375,7 @@ Parameters:\
 **genotypes**: genotypes to be simulated\
 **read_len**: read length\
 **fold**: sequencing depth, the value is divided by number of individual in the genotypes file, ex. 100 value on a file of 50 individual creates 2X sequencing depth/individual.\
-**art_binary_location**: the location of ART software if the user want to change the default one
+**art_binary_location**: the location of ART software if the user wants to change the default one
 
 ### filter_parents
 
