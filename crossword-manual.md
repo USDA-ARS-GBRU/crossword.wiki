@@ -231,7 +231,7 @@ Parameters:\
 
 Example: draw_population(pop = pop3)
 
-<img src="https://user-images.githubusercontent.com/21265433/50645856-8b400e80-0f42-11e9-8715-8318bc9b822a.png" width="400" height="400">
+<img src="https://user-images.githubusercontent.com/21265433/50646315-bd9e3b80-0f43-11e9-939c-57cfe6e0b12c.png" width="400" height="400">
 
 ### phenotype_out
 
