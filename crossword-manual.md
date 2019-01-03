@@ -218,7 +218,7 @@ Parameters:\
 
 Example: draw_haplotypes(haplotypes=pop2)
 
-<img src="https://user-images.githubusercontent.com/21265433/50646445-1241b680-0f44-11e9-9d9b-48b0b8ce6104.png" width="2000" height="500">
+<img src="https://user-images.githubusercontent.com/21265433/50646445-1241b680-0f44-11e9-9d9b-48b0b8ce6104.png" width="2000" height="250">
 
 ### draw_population
 
