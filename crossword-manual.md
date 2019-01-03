@@ -25,7 +25,7 @@
 
 **window_size** : Sliding window sizes in bp for defining variable recombination frequencies.  *window_size = 100000*
 
-![image](https://user-images.githubusercontent.com/21265433/50644203-271b4b80-0f3e-11e9-91aa-e8e7933b67bc.png)
+![image](https://user-images.githubusercontent.com/21265433/50644269-57fb8080-0f3e-11e9-9ad4-3d68ec56c5f8.png)
 
 ### founder genotypes
 **input** : the file containing parental genotypes.  It may be VCF or HAPMAP formats (ex: "parental_genotypes.hapmap" ).  Names of accessions in this file MUST match those used as founders or parents in the parameter arguments used below. *input = "peanut.vcf"*
