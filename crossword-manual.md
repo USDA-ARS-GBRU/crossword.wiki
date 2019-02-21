@@ -45,7 +45,7 @@
 
 **qtn** : number of QTN. *qtn = 20*
 
-**h2** : expected heritability. See hertitability mode below. *h2 = 0.6*
+**h2** : expected heritability. See hertitability mode below.  Heritability is applied on a per individual basis.  If selection or phenotyping is performed at the family level, the "line-mean" heritability will be much larger.  For very large families, the "line-mean" heritability will approach 1 regardless of the value of this parameter.   *h2 = 0.6*
 
 **heritability_mode** : heritability mode that will be used, "absolute" or "average".  The supplied heritability is used to calculate the relative porportion of residual variance in a theorectical recombinant inbred population assuming free recombination between QTN, complete homozygousity, and very large population size. 1) "absolute" - all QTN are assumed to be segregating in the theorectical population. 2) "average" - The average number of expected QTN and effect sizes are evaluated for all possible crosses between founders.  See crossword manuscript for more details.  *heritability_mode = "average"*
 
