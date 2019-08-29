@@ -10,7 +10,7 @@
 
 **by_chromosomes** : for graphing haplotypes, if TRUE, the graphs will be sorted by chromosomes, if FALSE, they will be sorted by individual. *by_chromosomes = TRUE*
 
-**heterozygous** : for graphing haplotypes, if TRUE, the two sister chromosomes will have different colors.  This is applicable when crossing highly heterozygous parents. *heterozygous = FALSE*
+**heterozygous** : for graphing haplotypes, if TRUE, homologus chromosomes will have different colors.  This is applicable when crossing highly heterozygous parents. *heterozygous = FALSE*
 
 ### chromosome information
 **gff** : a gene annotation GFF file generally acquired from phytozome.org or a comparable data repository. *gff = "peanut.gff"*
