@@ -232,18 +232,26 @@ Parameters:\
 Example: draw_population(pop = pop3)
 
 <img src="https://user-images.githubusercontent.com/21265433/50646315-bd9e3b80-0f43-11e9-939c-57cfe6e0b12c.png" width="400" height="400">
+### get_phenotype
+
+Description: calculates the phenotypes of all individuals in a population.  Unlike "select" function, "get_phenotype" does not sort at any level.
+
+Returns: phenotype object that contains both phenotypes with environmental variation and true genetic values
+
+Parameters:\
+**pop**: population\
+
+Example: pheno2 = get_phenotype(pop = pop2)
 
 ### phenotype_out
 
-Description: exports phenotypes to an output file. See header for additional parameters controlling output.
+Description: exports phenotypes to an output file. Automatically exports phenotypic value and true genetic value.  See header for additional parameters controlling output.
 
 Returns: NA
 
 Parameters:\
 **pheno**: the phenotypes variable to be exported.\
 **file**: output file.\
-**level**: the level at which the population will be phenotyped: individuals, families, or crosses.\
-**pop**: the input population
 
 Example: phenotype_out(pheno = pheno3, file = "pheno3_predicted")
 
@@ -275,18 +283,6 @@ Parameters:\
 **pops**: list of populations
 
 Example: pop9 = combine_populations(list(pop1,pop2))
-
-### get_phenotype
-
-Description: calculates the phenotypes of all individuals in a population.  Unlike "select" function, "get_phenotype" does not sort at any level.
-
-Returns: phenotypes
-
-Parameters:\
-**pop**: population\
-**tgv_only**: If TRUE, True Genetic Values will be produced, otherwise, the phenotypic values, with environmental/residual variance, will be produced.*FALSE*
-
-Example: pheno2 = get_phenotype(pop = pop2,tgv_only=FALSE)
 
 ### genomic_prediction
 
