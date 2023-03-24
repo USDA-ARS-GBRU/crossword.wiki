@@ -120,7 +120,7 @@ Example: pop3 = create_families(pop=pop2,S=5)
 
 ### select
 
-Description: performs selection on a population based on either supplied phenotypes or default calculations.
+Description: performs selection on a population based on either supplied phenotypes or default calculations.  Four files containing phenotypes and true genetic values for individuals and level averages are produced as side-effects of running the function.
 
 Returns: population.  Resultant population will be sorted such that highest elements at each level will be "1" and lowest elements will be "n" ("n" being the total elements at that level).  Crosses and families are sorted by the average value across all individuals in that particular cross or family.
 
@@ -132,6 +132,9 @@ Parameters:\
 **phenotype**: an optional input phenotype. If NA, the phenotypes will be calculated.  See "genomic_prediction".
 
 Example: pop6 = select(pop = pop3,N = 3, level = "individual",method="top")
+
+Note, to get side-effect files containing phenotypes for all lines, run:
+Example: popY = select(pop = popX, N = 100%, level = "individual", method="top")
 
 ### dh
 
@@ -244,6 +247,9 @@ Parameters:\
 Example: pheno2 = get_phenotype(pop = pop2)
 
 ### phenotype_out
+
+##THIS FUNCTION IS BEING DEPRECIATED, 'select' will produce this output for all lines as a side-effect if run as follows:
+popY = select(pop = popX, N = 100%, level = "individual", method="top")
 
 Description: exports phenotypes to an output file. Automatically exports phenotypic value and true genetic value.  See header for additional parameters controlling output.
 
