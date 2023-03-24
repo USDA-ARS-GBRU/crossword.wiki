@@ -248,7 +248,7 @@ Example: pheno2 = get_phenotype(pop = pop2)
 
 ### phenotype_out
 
-## THIS FUNCTION IS BEING DEPRECIATED, 'select' will produce this output for all lines as a side-effect if run as follows:
+#### THIS FUNCTION IS BEING DEPRECIATED, 'select' will produce this output for all lines as a side-effect if run as follows:
 popY = select(pop = popX, N = 100%, level = "individual", method="top")
 
 Description: exports phenotypes to an output file. Automatically exports phenotypic value and true genetic value.  See header for additional parameters controlling output.
