@@ -34,7 +34,7 @@
 
 **outcross** : the frequency of outcrossing ("0" for full selfing, "1" for obligate outcrossing). *outcross=0.1 [only used if Clevel is >0 in "advance" function]*
 
-**input_loci** : the file containing the loci information in cM, if provided (ex: "parental_genotypes.loc"), it will be used instead of gff. *input_loci = NA*
+**input_loci** : the file containing the loci information in cM, if provided (ex: "parental_genotypes.loc"), it will be used instead of gff.  The genetic position of every variant in the parental genotypes file should be supplied.  (Otherwise variants will be filtered to only the supplied set.)  For uniform recombination, this LOC file would just be a simple conversion of the physical coordinate scales to the genetic distance via a constant bp/cM coefficient (ex, at 1,000,000bp per 1cM, 3,598,383 -> 3.598)  *input_loci = NA*
 
 ![image](https://user-images.githubusercontent.com/21265433/49541318-7408f500-f8a0-11e8-945e-7fa43d25abb7.png)
 
