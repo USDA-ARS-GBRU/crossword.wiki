@@ -13,7 +13,7 @@
 **heterozygous** : for graphing haplotypes, if TRUE, homologus chromosomes will have different colors.  This is applicable when crossing highly heterozygous parents. *heterozygous = FALSE*
 
 ### chromosome information
-**gff** : a gene annotation GFF file generally acquired from phytozome.org or a comparable data repository. *gff = "peanut.gff"*
+**gff** : a gene annotation GFF file generally acquired from phytozome.org or a comparable data repository.  Required only if you want recombination frequency to correlate with gene density or to select QTN based on gene density (see biased_selection below).  Otherwise, supply a LOC file (see below), which will run much faster.  *gff = "peanut.gff"*
 
 **chr_stat** : a file containing the chromosomes lengths in bp.  If not specified (‘NA’), this file is derived from GFF file using last gene on each chromosome.  If no GFF file, each chromosome gets a length of 100 Mb. See default example file. *chr_stat = "chr_siz.txt"*
 
@@ -34,7 +34,7 @@
 
 **outcross** : the frequency of outcrossing ("0" for full selfing, "1" for obligate outcrossing). *outcross=0.1 [only used if Clevel is >0 in "advance" function]*
 
-**input_loci** : the file containing the loci information in cM, if provided (ex: "parental_genotypes.loc"), it will be used instead of gff.  The genetic position of every variant in the parental genotypes file should be supplied.  (Otherwise, variants will be filtered to only the supplied set.)  For uniform recombination, this LOC file would just be a simple conversion of the physical coordinate scales to the genetic distance via a constant bp/cM coefficient (ex., at 1,000,000bp per 1cM, 3,598,383 -> 3.598).  *input_loci = NA*
+**input_loci** : the file containing genetic distances between loci. If provided (ex: "parental_genotypes.loc"), it will be used instead of gff.  The genetic position of every variant in the parental genotypes file should be supplied.  (Otherwise, variants will be filtered to only the supplied set.)  For uniform recombination, this LOC file would just be a simple conversion of the physical coordinate scales to the genetic distance via a constant bp/cM coefficient (ex., at 1,000,000bp per 1cM, 3,598,383 -> 3.598).  *input_loci = NA*
 
 ![image](https://user-images.githubusercontent.com/21265433/49541318-7408f500-f8a0-11e8-945e-7fa43d25abb7.png)
 
